@@ -57,7 +57,7 @@ FROM kwdb/kwdb:3.3.0
 - 在 `IMAGES_KEYS` 中加入需要构建的 Ubuntu 版本目标
 - 在 `get_image_dir` 中维护目标名到目录的映射
 - 在 `get_image_repo` 中确保 Ubuntu 版本目标最终发布到 `kwdb/ubuntu`
-- 在 `get_image_tag` 中固定 Ubuntu 标签，例如 `22.04`、`24.04`
+- 在 `get_image_tag` 中组合 Ubuntu 标签，格式为 `KWDB版本-Ubuntu版本`（如 `3.3.0-24.04`），KWDB 版本取自 `-t/--tag`
 - 同步 `--help` 文案
 
 当前约定：
@@ -68,11 +68,11 @@ FROM kwdb/kwdb:3.3.0
 ./docker/build_all.sh --build-only --all -t 3.3.0
 ```
 
-Ubuntu 系列最终镜像名应为：
+Ubuntu 系列最终镜像名应为（以 `-t 3.3.0` 为例）：
 
 ```text
-kwdb/ubuntu:24.04
-kwdb/ubuntu:22.04
+kwdb/ubuntu:3.3.0-24.04
+kwdb/ubuntu:3.3.0-22.04
 ```
 
 而不是：
@@ -109,7 +109,7 @@ kwdb/ubuntu-22.04:22.04
 
 ```yaml
 backend:
-  imageid: kwdb/ubuntu:24.04
+  imageid: kwdb/ubuntu:3.3.0-24.04
   cmd: ["/sbin/init"]
   privileged: true
   env:
@@ -148,7 +148,7 @@ courses/upgrade
 
 ```yaml
 backend:
-  imageid: kwdb/ubuntu:24.04
+  imageid: kwdb/ubuntu:3.3.0-24.04
   cmd: ["/sbin/init"]
   privileged: true
   env:

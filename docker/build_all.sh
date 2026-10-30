@@ -40,8 +40,9 @@ get_image_repo() {
 get_image_tag() {
     local repo=$1
     case "$repo" in
-        "ubuntu"|"ubuntu-24.04") echo "24.04" ;;
-        "ubuntu-22.04") echo "22.04" ;;
+        # ubuntu 镜像 tag = KWDB版本-Ubuntu版本（如 3.3.0-24.04），随 KWDB 发版演进
+        "ubuntu"|"ubuntu-24.04") echo "${IMAGE_TAG}-24.04" ;;
+        "ubuntu-22.04") echo "${IMAGE_TAG}-22.04" ;;
         *) echo "$IMAGE_TAG" ;;
     esac
 }
@@ -83,12 +84,13 @@ build_all.sh - KWDB Playground Docker 镜像全量构建与管理工具
   - kwdb-monitor    (对应目录: docker/db-monitor)
   - kwdb-java       (对应目录: docker/java-kwdb)
   - kwdb-python     (对应目录: docker/python-kwdb)
-  - ubuntu          (对应目录: docker/ubuntu-24.04，镜像: kwdb/ubuntu:24.04)
-  - ubuntu-24.04    (对应目录: docker/ubuntu-24.04，镜像: kwdb/ubuntu:24.04)
-  - ubuntu-22.04    (对应目录: docker/ubuntu-22.04，镜像: kwdb/ubuntu:22.04)
+  - ubuntu          (对应目录: docker/ubuntu-24.04，镜像: kwdb/ubuntu:<tag>-24.04)
+  - ubuntu-24.04    (对应目录: docker/ubuntu-24.04，镜像: kwdb/ubuntu:<tag>-24.04)
+  - ubuntu-22.04    (对应目录: docker/ubuntu-22.04，镜像: kwdb/ubuntu:<tag>-22.04)
 
 注意 (NOTE):
-  ubuntu 系列镜像的标签强制固定为对应 Ubuntu 版本，不受 -t/--tag 参数的影响。
+  ubuntu 系列镜像的标签为 "KWDB版本-Ubuntu版本" 组合（如 3.3.0-24.04），
+  其中 KWDB 版本取自 -t/--tag 参数（默认 IMAGE_TAG）。
   推送相关操作会优先使用本地环境变量进行登录认证：
     - DOCKERHUB_TOKEN       用于 docker.io
     - GHCR_TOKEN            用于 ghcr.io
@@ -335,7 +337,7 @@ for REPO_NAME in "${TARGET_IMAGES[@]}"; do
     IMAGE_REPO=$(get_image_repo "$REPO_NAME")
     CURRENT_TAG=$(get_image_tag "$REPO_NAME")
     if [ "$IMAGE_REPO" == "ubuntu" ]; then
-        echo "🔔 检测到 ubuntu 镜像，强制使用特定标签: $CURRENT_TAG"
+        echo "🔔 检测到 ubuntu 镜像，使用组合标签: $CURRENT_TAG (KWDB版本-Ubuntu版本)"
     fi
 
     if [ "$CHECK_ONLY" = true ]; then

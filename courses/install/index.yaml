@@ -15,7 +15,7 @@ details:
   finish:
     text: finish.md
 backend:
-  imageid: kwdb/ubuntu:24.04
+  imageid: kwdb/ubuntu:3.3.0-24.04
   cmd: ["/sbin/init"]
   privileged: true
   env:
