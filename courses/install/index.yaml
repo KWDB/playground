@@ -15,11 +15,11 @@ details:
   finish:
     text: finish.md
 backend:
-  imageid: kwdb/ubuntu:3.3.0-24.04
+  imageid: kwdb/ubuntu:3.4.0-24.04
   cmd: ["/sbin/init"]
   privileged: true
   env:
-    - "KW_VERSION=3.3.0"
+    - "KW_VERSION=3.4.0"
 estimatedMinutes: 10
 difficulty: intermediate
 tags:

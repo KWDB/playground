@@ -5,7 +5,7 @@ set -e
 
 # 全局配置
 NAMESPACE="kwdb"
-IMAGE_TAG="3.3.0"
+IMAGE_TAG="3.4.0"
 ARCHITECTURES=("amd64" "arm64")
 ALIYUN_REGISTRY="crpi-9ix5pwqh4t79xf4r.cn-shanghai.personal.cr.aliyuncs.com"
 ALIYUN_NAMESPACE="kaiwudb"
@@ -40,7 +40,7 @@ get_image_repo() {
 get_image_tag() {
     local repo=$1
     case "$repo" in
-        # ubuntu 镜像 tag = KWDB版本-Ubuntu版本（如 3.3.0-24.04），随 KWDB 发版演进
+        # ubuntu 镜像 tag = KWDB版本-Ubuntu版本（如 3.4.0-24.04），随 KWDB 发版演进
         "ubuntu"|"ubuntu-24.04") echo "${IMAGE_TAG}-24.04" ;;
         "ubuntu-22.04") echo "${IMAGE_TAG}-22.04" ;;
         *) echo "$IMAGE_TAG" ;;
@@ -77,7 +77,7 @@ build_all.sh - KWDB Playground Docker 镜像全量构建与管理工具
   -c, --check              仅检查目标镜像在远端仓库中是否存在，不执行任何构建或推送
       --build-only         仅执行构建，并尝试将产物加载到本地 Docker daemon，不推送到远端
       --push-only          仅推送本地已存在的镜像到远端仓库，跳过构建过程
-  -t, --tag <string>       指定构建/推送时使用的镜像标签 (默认: 3.3.0)
+  -t, --tag <string>       指定构建/推送时使用的镜像标签 (默认: 3.4.0)
   -n, --namespace <string> 指定 Docker 命名空间 (默认: kwdb)
 
 支持的镜像 (SUPPORTED IMAGES):
@@ -89,7 +89,7 @@ build_all.sh - KWDB Playground Docker 镜像全量构建与管理工具
   - ubuntu-22.04    (对应目录: docker/ubuntu-22.04，镜像: kwdb/ubuntu:<tag>-22.04)
 
 注意 (NOTE):
-  ubuntu 系列镜像的标签为 "KWDB版本-Ubuntu版本" 组合（如 3.3.0-24.04），
+  ubuntu 系列镜像的标签为 "KWDB版本-Ubuntu版本" 组合（如 3.4.0-24.04），
   其中 KWDB 版本取自 -t/--tag 参数（默认 IMAGE_TAG）。
   推送相关操作会优先使用本地环境变量进行登录认证：
     - DOCKERHUB_TOKEN       用于 docker.io
@@ -109,7 +109,7 @@ build_all.sh - KWDB Playground Docker 镜像全量构建与管理工具
   $ ./build_all.sh --all
 
   # 高阶用法：指定自定义标签并仅在本地构建所有镜像
-  $ ./build_all.sh --build-only --all -t 3.3.0
+  $ ./build_all.sh --build-only --all -t 3.4.0
 
   # 检查远端：检查默认版本的所有镜像是否已发布
   $ ./build_all.sh -c --all

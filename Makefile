@@ -261,9 +261,9 @@ docker-build-java-kwdb:
 		$(if $(DOCKER_PLATFORM),--platform $(DOCKER_PLATFORM),) \
 		-f docker/java-kwdb/Dockerfile \
 		-t kwdb/kwdb-java:latest \
-		-t kwdb/kwdb-java:3.3.0 \
+		-t kwdb/kwdb-java:3.4.0 \
 		docker/java-kwdb
-	@echo "✅ Docker image built: kwdb/kwdb-java:3.3.0"
+	@echo "✅ Docker image built: kwdb/kwdb-java:3.4.0"
 
 docker-up:
 	@echo "🐳 Starting Docker deployment..."
